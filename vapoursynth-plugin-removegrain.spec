@@ -9,22 +9,23 @@ Summary:	RemoveGrain plugin for Vapoursynth
 Summary(pl.UTF-8):	Wtyczka RemoveGrain dla programu Vapoursynth
 Name:		vapoursynth-plugin-removegrain
 Version:	1
-Release:	1
+Release:	2
 License:	WTFPL v2/MIT
 Group:		Libraries
 Source0:	https://github.com/vapoursynth/vs-removegrain/archive/R%{version}/vs-removegrain-R%{version}.tar.gz
 # Source0-md5:	6a1c1954bedf512cff868c31311839b3
 Patch0:		vs-removegrain-meson.patch
+Patch1:		vs-removegrain-plugindir.patch
 URL:		https://github.com/vapoursynth/vs-removegrain
 BuildRequires:	libstdc++-devel
 BuildRequires:	meson
 BuildRequires:	ninja >= 1.5
 BuildRequires:	rpmbuild(macros) >= 2.042
-BuildRequires:	vapoursynth-devel >= 55
+BuildRequires:	vapoursynth-devel >= 80
 %if %{with sse2}
 Requires:	cpuinfo(sse2)
 %endif
-Requires:	vapoursynth >= 55
+Requires:	vapoursynth >= 80
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -37,6 +38,7 @@ Vapoursynth.
 %prep
 %setup -q -n vs-removegrain-R%{version}
 %patch -P0 -p1
+%patch -P1 -p1
 
 %build
 %if %{with sse2}
@@ -58,4 +60,4 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc docs/rgvs.rst
-%attr(755,root,root) %{_libdir}/vapoursynth/libremovegrain.so
+%{py3_sitedir}/vapoursynth/plugins/libremovegrain.so
